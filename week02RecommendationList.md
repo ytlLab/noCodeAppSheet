@@ -50,6 +50,11 @@
 | 圖片 | 先留空，稍後由 App 上傳 | |
 | 連結 | https:// 開頭之網址，可留空 | |
 
+**詳細操作步驟與排錯提醒**：
+* 若直接從網頁表格反白複製貼進 Google 試算表，容易因格式衝突導致整筆資料擠在同一格，或因「特色標籤」內的逗號造成所有欄位向右錯位。
+* **解法 A（推薦）**：將資料存成 `.xlsx` 檔，在 Google 試算表點選「檔案」→「匯入」→「上傳」，匯入位置選擇「取代目前的工作表」。
+* **解法 B（純文字貼上）**：使用直線符號 `|` 分隔各欄位，貼上 A1 後選取 A 欄，點選「資料」→「將文字分割成欄」，分隔符號改為「自訂」並輸入 `|`，避免誤切「特色標籤」裡的逗號。
+
 3. 資料必須符合下列條件，後面的實驗與第 3 週會用到：
    （1）至少 3 種類型。
    （2）至少一筆 10 分、一筆 9 分。
@@ -76,6 +81,11 @@
 | 圖片 | Image | |
 | 連結 | Url | |
 
+**詳細操作步驟與排錯提醒**：
+* **出現 Key 警告**（`The spreadsheet row number is being used as a key...`）：在「Data」→「推薦清單」中，將 `_RowNumber` 的 `KEY?` 取消勾選，改勾選「編號」，並確認「名稱」的 `LABEL?` 已打勾。
+* **Enum（單選）設定**：將「類型」Type 改為 `Enum` → 點該列左側鉛筆圖示 → 在 `Values` 區塊點「+ Add」，逐一加入所有類型（如：小說、心理勵志、科普、傳記）→ 按 `Done`。
+* **EnumList（多選）設定**：將「特色標籤」Type 改為 `EnumList` → 點該列左側鉛筆圖示 → 在 `Values` 逐一加入所有標籤 → 確認下方 `Item separator` 為 ` , `（空格、逗號、空格）→ 按 `Done`。
+
 3. 除「編號」、「名稱」外，其餘欄位取消必填（Require?），再點擊「Save」。
 
 > **思考**：「類型」用 Enum，「特色標籤」用 EnumList，兩者有什麼差別？如果一本書同時是小說與傳記，你會怎麼處理？
@@ -95,6 +105,11 @@
 | 依類型瀏覽 | deck | Group by 選「類型」；Sort by 選「推薦分數」由高至低 | 想按類型找的人 |
 | 圖片牆 | gallery | 為至少 6 筆資料上傳圖片 | 憑感覺挑選的人 |
 
+**詳細操作步驟與排錯提醒**：
+* **整理導覽列名稱與順序**：AppSheet 新增資料表時會自動建立預設檢視（如 `推薦清單` 與 `推薦清單 2`），可直接點開重新命名為「依類型瀏覽」與「圖片牆」。若要調整底部導覽列順序（例如把「個人名片」移到最左邊），請在各檢視中調整 `Position`（設為 `first` 會排在最左邊）。
+* **找不到 `Main image`、`Primary header`、`Secondary header`**：請確認 `View type` 已選為 **`deck`**，並在中間設定區往下滑展開 **`View Options`** 區塊即可看到。
+* **圖片牆出現錯誤**（`gallery view requires an image field`）：請確認「Data」→「推薦清單」中「圖片」欄位的 Type 已設為 `Image`，並在 `gallery` 檢視的 `View Options` 中將 `Main image` 指定為「圖片」。
+
 3. 在 deck 檢視中，調整「Main image」、「Primary header」與「Secondary header」，決定卡片上要顯示什麼。
 
 4. 用一句話寫下：為什麼選擇這三項資訊？
@@ -106,6 +121,14 @@
 2. 「For this data」選擇「推薦清單」；「If this condition is true」輸入 `[推薦分數] >= 9`。
 
 3. 「Format these columns and actions」選擇「名稱」，並設定醒目的顏色或圖示。
+
+**詳細操作步驟與排錯提醒**：
+* **完整步驟**：命名規則（如「高分必看」）→ `For this data` 選 `推薦清單` → `If this condition is true` 輸入 `[推薦分數] >= 9` → `Format these columns and actions` 選 `名稱` → 在 `Visual Format` 選擇圖示（Icon）、強調色（Highlight color）、文字顏色（Text color）與粗體（Bold）→ 點擊右上角 **`SAVE`** 存檔。
+* **不要文字前面的小圖示**：在 `Visual Format` → `Icon` 中，取消選取目前已反黑的圖示（或刪除圖示搜尋框內的文字），再按 `SAVE` 即可只保留文字變色。
+* **出現公式型態錯誤**（`Arithmetic expression '([推薦分數] >= 9)' does not have valid input types`）：代表 `[推薦分數]` 目前不是數字型態。請檢查：
+  1. 「Data」→「推薦清單」中，「推薦分數」的 Type 是否已設為 `Number`。
+  2. 回到 Google 試算表確認欄位沒有錯位，G 欄「推薦分數」裡面裝的是純數字而非文字。
+* **設定後預覽畫面沒有變化**：確認是否已點擊右上角藍色的 **`SAVE`** 按鈕，以及 `Format these columns and actions` 是否誤選成未顯示在列表上的欄位（例如 `特色標籤`），應改選 **`名稱`**。
 
 > **思考**：如果超過一半的項目都有醒目標示，還算醒目嗎？
 
@@ -120,6 +143,10 @@
 3. 點擊「Preview Data」，確認篩選結果正確。
 
 4. 為「高分推薦」建立一個檢視，並放入導覽列。
+
+**詳細操作步驟**：
+1. **建立 Slice**：左側點擊「Data」→ 在「推薦清單」旁點擊「+」或三個點圖示 `⋮` → 選擇「Create a new slice」→ `Slice Name` 輸入 `高分推薦` → `Source Table` 確認為 `推薦清單` → `Row filter condition` 輸入 `[推薦分數] >= 8`（確認出現綠色勾勾）→ 點擊 `Preview Data` 確認只剩 8 分以上項目 → 點擊右上角 **`SAVE`**。
+2. **建立檢視（放進導覽列）**：左側點擊「App」→「Views」→ 在 `Primary Navigation` 旁點擊「+」→「Create a new view」→ `View name` 輸入 `高分推薦` → `For this data` 選擇剛剛建立的 Slice **`高分推薦`**（勿選到原本的 `推薦清單`）→ `View type` 選 `deck` 或 `card` → `Position` 選 `next`、`later` 或 `last` → 可在 `View Options` 設定 `Sort by` 為 `推薦分數`（由高至低 `Descending`）→ 點擊右上角 **`SAVE`**。
 
 **第 2 節檢核**
 
@@ -215,10 +242,10 @@
 
 | 用途 | 資源 | 語言 |
 | :--- | :--- | :--- |
-| 選擇檢視 | [檢視類型](https://support.google.com/appsheet/answer/10106772?hl=en)、[Deck 與 Table](https://support.google.com/appsheet/answer/10106514?hl=en)、[Gallery](https://support.google.com/appsheet/answer/10106770?hl=en) | 英語 |
-| 分組與排序 | [分組](https://support.google.com/appsheet/answer/10106698?hl=en)、[排序](https://support.google.com/appsheet/answer/10106522?hl=en) | 英語 |
-| 格式規則 | [Format Rules](https://support.google.com/appsheet/answer/10106703?hl=en) | 英語 |
-| 篩選 | [Slices](https://support.google.com/appsheet/answer/10106592?hl=en)、[清單運算式](https://support.google.com/appsheet/answer/10107669?hl=en) | 英語 |
-| 挑戰 B、C | [動作](https://support.google.com/appsheet/answer/10107706?hl=en)、[虛擬欄位](https://support.google.com/appsheet/answer/10106758?hl=en) | 英語 |
+| 選擇檢視 | [檢視類型](https://support.google.com/appsheet/answer/10106772?hl=zh-TW)、[Deck 與 Table](https://support.google.com/appsheet/answer/10106514?hl=zh-TW)、[Gallery](https://support.google.com/appsheet/answer/10106770?hl=zh-TW) | 英語 |
+| 分組與排序 | [分組](https://support.google.com/appsheet/answer/10106698?hl=zh-TW)、[排序](https://support.google.com/appsheet/answer/10106522?hl=zh-TW) | 英語 |
+| 格式規則 | [Format Rules](https://support.google.com/appsheet/answer/10106703?hl=zh-TW) | 英語 |
+| 篩選 | [Slices](https://support.google.com/appsheet/answer/10106592?hl=zh-TW)、[清單運算式](https://support.google.com/appsheet/answer/10107669?hl=zh-TW) | 英語 |
+| 挑戰 B、C | [動作](https://support.google.com/appsheet/answer/10107706?hl=zh-TW)、[虛擬欄位](https://support.google.com/appsheet/answer/10106758?hl=zh-TW) | 英語 |
 
 **使用提醒**：按鈕位置可能更新，操作時請以實際畫面為準。常見問題請查閱第 1 週講義附錄一。
