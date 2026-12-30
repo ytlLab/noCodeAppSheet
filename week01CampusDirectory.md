@@ -21,9 +21,10 @@ C003	王小樹	行政	圖書館志工		tree@example.com		協助圖書整理
 C004	李小雲	社團	桌遊社社員		cloud@example.com		喜歡桌遊
 C005	張小光	班級	學藝股長		light@example.com		協助課堂活動
 ```
-
 5. 選取 E 欄，設定「格式 → 數字 → 純文字」，避免電話前導零消失。電話及圖片先留空。
 6. 確認第一列為欄名、每列為一位聯絡人、沒有合併儲存格，ContactID 不重複。
+
+<img width="800" height="200" alt="image" src="https://github.com/user-attachments/assets/6478392f-f1fa-4efd-ab38-1f7ff2cee884" />
 
 **觀念：** 資料表像一份名冊；欄是資料屬性，列是一筆紀錄。ContactID 是每筆紀錄的唯一識別碼，不應使用可能重複的姓名當識別碼。
 
@@ -36,9 +37,12 @@ C005	張小光	班級	學藝股長		light@example.com		協助課堂活動
 5. 選擇 Google Sheets 資料來源，找到剛建立的 `W01_校園通訊錄`。
 6. 等待 AppSheet 建立 App，進入編輯器。
 7. 左側選擇 **Data**，確認存在 `Contacts` 資料表。若沒有，使用新增資料表按鈕，選取同一份試算表及 Contacts 工作表。
-8. 確認資料表允許 Adds、Updates；本課不要求 Deletes，可關閉刪除權限。儲存設定。
+8. 確認資料表允許 Adds、Updates；本節課不要求 Deletes，可關閉刪除權限。儲存設定。
+<img width="400" height="200" alt="image" src="https://github.com/user-attachments/assets/e50cc04a-bbd7-412b-9495-fdd8aa983c03" />
+<img width="400" height="200" alt="image" src="https://github.com/user-attachments/assets/a961af5c-e0b3-4f43-a32b-c761dae85979" />
 
 **檢查點：** 右側預覽應能看到五筆資料。若沒有，確認資料來源、工作表名稱及同步狀態。
+<img width="400" height="600" alt="image" src="https://github.com/user-attachments/assets/2a23eab2-ffd6-4f1c-b397-5d06fcf645fa" />
 
 ## 4. 設定欄位型態
 
@@ -54,6 +58,7 @@ C005	張小光	班級	學藝股長		light@example.com		協助課堂活動
 | Email | Email | 電子郵件 | 選填 |
 | Photo | Image | 照片 | 選填 |
 | Notes | LongText | 備註 | 選填 |
+<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/c34cf87c-15b1-426b-a408-eae8447bad44" />
 
 ### 5.1 設定唯一識別碼 Key
 
@@ -82,10 +87,13 @@ Initial value 只在新增紀錄時提供初始值，既有 C001 等編號不需
 3. 關閉 Allow other values，開啟 Required?。
 4. Input mode 可選 Dropdown（若介面提供）。
 5. 儲存並預覽新增表單，確認只能選擇指定分類。
+<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/0287f664-7a42-4283-b31f-df97b77263bb" />
 
 ### 5.4 設定中文顯示名稱
 
 逐欄進入 Display 區域，將 Display name 設為上表中文名稱。若欄位要求運算式，可輸入帶雙引號的文字，例如 `"姓名"`。不要直接修改 Google Sheets 的英文欄名，以免造成欄位結構不同步。
+
+<img width="300" height="600" alt="image" src="https://github.com/user-attachments/assets/108bbf7b-bf74-4f25-a066-35af32abfc1c" />
 
 ## 5. 設計 App 介面
 
@@ -100,12 +108,14 @@ Initial value 只在新增紀錄時提供初始值，既有 C001 等編號不需
 7. 在 Deck 的 View options 設定 Primary header 為 Name、Secondary header 為 Role、Main image 為 Photo（若提供這些選項）。
 8. Sort by 選 Name、Ascending；Group by 選 Category。
 9. 儲存，確認清單依分類呈現。
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/b5391553-fff0-4c83-9601-93f37eb522e3" />
 
 ### 6.2 詳細資料畫面
 
 1. 在 Views 找到 Contacts_Detail 等系統產生的 Detail View；若未顯示，展開系統產生的 Views。
 2. 設定 Column order，依序放入 Name、Category、Role、Phone、Email、Photo、Notes。
 3. 點選預覽中的一位聯絡人，確認可看到詳細資料。
+<img width="300" height="150" alt="image" src="https://github.com/user-attachments/assets/23bec859-7bb6-44ee-99b4-f12afc06dbb4" />
 
 ### 6.3 新增及修改表單
 
