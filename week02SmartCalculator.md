@@ -21,6 +21,7 @@ C001	聚餐	250	4	10%	4	900
 C002	文具採購	80	3	25%	2	180
 C003	電影票	300	2	0%	2	600
 ```
+<img width="800" height="200" alt="image" src="https://github.com/user-attachments/assets/f566f2a6-85e1-4f40-8a81-03cdad5532c4" />
 
 ## 3. 建立 AppSheet App
 
@@ -46,6 +47,7 @@ C003	電影票	300	2	0%	2	600
 | Total | Price | 折扣後總額 | 實體計算欄 |
 | Subtotal | Price | 原始總額 | Virtual Column |
 | PerPerson | Decimal | 每人金額（元） | Virtual Column、小數 2 位 |
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/de631768-fd0f-4ed3-8bcd-cfe3100da192" />
 
 ### 4.1 輸入欄位與防呆
 
@@ -71,6 +73,7 @@ ROUND([UnitPrice] * [Quantity] * (1 - [Discount]) * 100) / 100.0
 保留 Initial value 空白；不可由表單手動改寫總額。此公式在 App 儲存新增或修改時更新試算表的 Total。本例預填三筆正確結果，既有資料不一定因新增公式立即重算；可用 App 修改後重新儲存驗證。
 
 ### 4.3 新增虛擬欄位
+<img width="400" height="150" alt="image" src="https://github.com/user-attachments/assets/a0be9068-4421-4099-b597-56b22f62f969" />
 
 1. Add virtual column，Name 為 Subtotal，Type Price，App formula：
 
@@ -87,6 +90,7 @@ IF([People] > 0, ROUND([Total] * 100 / [People]) / 100.0, 0)
 3. 儲存。IF 的防呆避免除以零。兩個虛擬欄位不會出現在試算表；四捨五入後每人金額乘人數可能有少量尾差，這是估算工具，實際付款須協調尾差。
 
 ## 5. 設計 App 介面及功能
+<img width="800" height="600" alt="image" src="https://github.com/user-attachments/assets/6946b63b-646b-4018-813f-d2fd0a2cb762" />
 
 進入 **Views**（舊版 UX → Views）。若已有自動建立的主畫面或 system-generated Detail/Form，可直接調整，不必重複建立。新增 View 後設定名稱、For this data、View type 及 Position（主導覽 first/next 等；輔助畫面可選 ref）。
 
